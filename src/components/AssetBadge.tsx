@@ -1,16 +1,27 @@
 import type { Balance } from "@/lib/client";
 import { cn, truncateAddress } from "@/lib/utils";
 
-const ASSET_COLORS: Record<string, { bg: string; text: string }> = {
-  XLM: { bg: "bg-[rgba(20,184,166,0.12)]", text: "text-teal" },
-  USDC: { bg: "bg-[rgba(86,69,212,0.12)]", text: "text-brand" },
-  USDT: { bg: "bg-success-dim-strong", text: "text-green" },
-  BTC: { bg: "bg-[rgba(249,115,22,0.12)]", text: "text-orange" },
-  ETH: { bg: "bg-[rgba(168,85,247,0.12)]", text: "text-purple" },
-};
+const PALETTE: { bg: string; text: string }[] = [
+  { bg: "bg-[rgba(20,184,166,0.12)]", text: "text-teal" },
+  { bg: "bg-[rgba(86,69,212,0.12)]", text: "text-brand" },
+  { bg: "bg-success-dim-strong", text: "text-green" },
+  { bg: "bg-[rgba(249,115,22,0.12)]", text: "text-orange" },
+  { bg: "bg-[rgba(168,85,247,0.12)]", text: "text-purple" },
+  { bg: "bg-[rgba(236,72,153,0.12)]", text: "text-pink" },
+  { bg: "bg-[rgba(234,179,8,0.12)]", text: "text-yellow" },
+  { bg: "bg-[rgba(59,130,246,0.12)]", text: "text-blue" },
+];
+
+function hash(str: string): number {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (h * 31 + str.charCodeAt(i)) | 0;
+  }
+  return Math.abs(h);
+}
 
 function getAssetColor(code: string) {
-  return ASSET_COLORS[code] ?? { bg: "bg-surface-2", text: "text-ink-2" };
+  return PALETTE[hash(code) % PALETTE.length];
 }
 
 interface AssetBadgeProps {
@@ -60,7 +71,7 @@ export function AssetBadge({
           text,
         )}
       >
-        {code.slice(0, 2)}
+        {code.length === 1 ? `${code}\u00A0` : code.slice(0, 2)}
       </div>
       <div className="flex flex-col gap-0.5 min-w-0">
         <span className={cn("font-medium text-ink leading-none", labelSize)}>
